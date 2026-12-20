@@ -1,0 +1,3 @@
+# Preserve exact bytes for the frozen rule/skill and synthetic example files
+# under any core.autocrlf / core.eol setting. Do not normalise line endings.
+* -text

@@ -1,0 +1,218 @@
+AAM Noncommercial and Anthropic Exclusion License 1.0
+LicenseRef-AAM-NC-AX-1.0
+Copyright (c) 2026 YangZhen Lu
+
+English terms | Governing text
+
+1. Scope
+
+“Work” means the Agent Asset Manager (AAM) rules, Skill, documentation,
+examples and other material offered under these terms, only to the extent
+the rights holder can license them. “You” means the individual or entity
+exercising the rights below. If acting for an entity, both you and that
+entity must qualify. By exercising a right that requires this license,
+you agree to its conditions. The English text governs. The Chinese text
+is provided for reference.
+
+2. Permission
+
+Subject to all conditions below, each rights holder gives you a worldwide,
+royalty-free, nonexclusive copyright license to use, run, reproduce,
+display, translate, modify, adapt and redistribute the Work, in whole or
+in part, solely for noncommercial purposes, unless you are an Excluded
+Party or the activity is excluded by section 4. This includes personal
+projects, education and research that meet section 3. You may publish
+independent findings. No rights are granted by implication.
+
+3. Noncommercial purposes
+
+A use is commercial if a material purpose is to earn compensation for a
+product or service, advance a business or secure a competitive commercial
+advantage for you or another party. Examples include internal business
+operations, commercial R&D, client work, paid training services, resale,
+advertising-supported offerings and integration into a commercial product
+or hosted service. Charging nothing does not by itself make a use eligible.
+A mixed use with a material commercial purpose is commercial.
+
+An ordinary salary, tuition, a grant, institutional status or paying for
+tools does not by itself decide the issue. Teaching a regular university
+course and research for public dissemination can qualify. Work commissioned
+to develop a sponsor's product or provide a proprietary business deliverable
+does not. Commercial use requires separate prior written authorization from
+the relevant rights holders covering that use. Such permission does not
+waive section 4.
+
+4. Excluded parties and activities
+
+Excluded Parties are (a) Anthropic, PBC, any successor to its relevant
+business, and entities directly or indirectly controlling, controlled by,
+or under common control with either, and (b) persons or organizations
+acting on behalf of, on instructions from, or as a proxy for any entity
+in (a), only in that capacity. Control means holding more than half of
+the voting power or having the power to direct management or policy,
+including by contract. Employment, investment or being a customer alone
+does not make an independent activity one performed on another's behalf.
+
+Except for the limited service-processing permission expressly set out
+below, this license grants no rights to Excluded Parties, even for research
+or other noncommercial purposes. You may not knowingly supply the Work or
+a covered adaptation to an Excluded Party for its independent purposes,
+route it through an intermediary for those purposes, or use it for its
+account, including independent collection, model training, fine-tuning,
+distillation, benchmarking, evaluation, or product development. This
+includes automated systems acting for it. General public posting compliant
+with section 5 alone is not targeted supply.
+
+Limited user-directed service-processing exception. An independent user
+who is not acting for an Excluded Party, and whose underlying activity is
+permitted under sections 2 and 3, may use a service operated by an
+Excluded Party for a specific task initiated by that user. For that task
+alone, the rights holders grant the service provider a narrow,
+nonexclusive, nontransferable copyright permission to receive, transmit,
+reproduce, process, and temporarily retain the Work only as reasonably
+necessary to deliver the requested service, maintain its security and
+integrity, or comply with applicable law. This exception does not authorize
+independent use of the Work by the provider, including collection for its
+own datasets, model training or improvement, fine-tuning, distillation,
+benchmarking, independent evaluation, marketing, sale, redistribution,
+or development of unrelated products. Operational or legally required
+retention does not authorize those additional uses. The exception does not
+extend to work requested by or performed for an Excluded Party.
+
+Before submitting the Work to such a service, the independent user must
+reasonably check the service's applicable terms, published data-handling
+practices, and available settings; disable optional use of the Work for
+model improvement where possible; and refrain from submission if the user
+knows or reasonably should know that the service will exercise rights in
+the Work beyond this narrow exception. A provider's undisclosed conduct
+outside the user's knowledge or control does not by itself put the user in
+breach. Merely subscribing to the service does not make the user an
+Excluded Party. This exception is conditional, not a blanket approval of
+Claude, Claude Code, or any API plan; if its conditions cannot reasonably
+be met, do not submit the Work. Rights independently arising under law or
+a separate agreement are not revoked by this license (see section 6).
+
+5. Sharing and modifications
+
+You may share the Work and covered adaptations free of charge for permitted
+purposes. Include this complete license and preserve copyright, attribution
+and disclaimer notices. Identify changes and their dates. Offer the Work
+and your contributions to covered adaptations under these same terms to
+each recipient, without additional restrictions or any broader grant over
+the Work. Each recipient obtains rights directly from the respective rights
+holders. Do not imply endorsement. Independently authored material merely
+distributed alongside the Work need not adopt these terms.
+
+6. Other rights
+
+These terms do not claim ownership of your inputs, independent software,
+papers, data or outputs. If they reproduce protected portions of the Work,
+these terms apply to those portions. Third-party materials and services
+remain subject to their own terms. No trademark or patent license is
+granted. Rights available without this license under applicable law,
+including mandatory exceptions, and rights independently granted by a
+rights holder under other agreements remain unaffected.
+
+7. Termination
+
+Permissions under this license end automatically on breach. Stop relying
+on them immediately. For a first breach of notice or change-marking duties
+alone, permissions resume automatically if fully corrected within 30 days
+of discovery. Other reinstatement requires written consent of the relevant
+rights holders. Compliant recipients retain their own direct permissions.
+Termination does not excuse past violations. Sections 6–8 survive.
+
+8. Warranty and liability
+
+The Work is provided as is. To the fullest extent permitted by law, the
+rights holders and contributors disclaim all warranties, including fitness
+for a particular purpose, merchantability and noninfringement, and exclude
+liability for losses arising from the Work or its use, including loss of
+data, profits or business, under any legal theory. Nothing excludes or
+limits liability where applicable law forbids doing so. If one provision
+is unenforceable, the remainder continues to the extent permitted by law.
+
+-----------------------------------------------------------------------
+
+AAM 非商业使用与 Anthropic 排除许可协议 1.0
+中文对照说明 | 以英文条款为准
+
+1. 范围
+
+“作品”指按本许可提供的 AAM 规则、Skill、文档、示例及其他材料，仅限权利人有权许可的部分。
+“你”指行使下述权利的个人或实体。代表实体行事时，个人及该实体均须符合条件。
+行使需要依赖本许可的权利即表示同意其条件。英文文本为正式解释版本，中文仅供对照。
+
+2. 许可
+
+在遵守以下全部条件、你不属于被排除方且活动未被第 4 条排除的前提下，各权利人授予你
+全球、免许可费、非独占的著作权许可，仅为非商业目的使用、运行、复制、展示、翻译、
+修改、改编和再分发作品的全部或部分。符合第 3 条的个人项目、教育和科研均在内。
+你可以发表独立研究成果。未明示的权利不默示授予。
+
+3. 非商业目的
+
+若某项使用的实质目的之一是通过产品或服务取得报酬、促进经营，或为自己或他人取得
+商业竞争优势，该使用属于商业使用。例如企业内部经营、商业研发、客户项目、收费培训服务、
+转售、广告支持的产品或服务，以及集成进商业产品或托管服务。免费提供本身不构成许可依据。
+混合用途只要包含实质商业目的，就属于商业使用。
+
+正常薪酬、学费、资助、机构性质或购买工具本身均不决定用途性质。大学常规课程教学和
+以公开传播为目的的研究可以符合条件。受托为资助方开发产品或提供专有商业交付物则不符合。
+商业使用须事先取得相关权利人覆盖该用途的另行书面授权。该授权不豁免第 4 条。
+
+4. 被排除方及活动
+
+被排除方包括（a）Anthropic, PBC、其相关业务继受者，以及直接或间接控制前述任一方、
+受其控制或与其受共同控制的实体；（b）代表、受指示或代替（a）项所列实体行事的个人或组织，
+仅限其履行该角色时。控制指持有超过半数表决权或拥有决定管理或政策的权力，包括合同安排。
+仅有雇佣、投资或客户关系，不会使独立活动自动成为代他人开展的活动。
+
+除下文明确规定的有限服务处理许可外，本许可不向被排除方授予任何权利，包括科研或其他
+非商业用途。不得明知而向被排除方提供作品或受本许可约束的改编版本以供其独立使用，
+不得通过中间方为此目的转供，亦不得为其账户使用，包括独立采集、模型训练、微调、
+蒸馏、基准测试、评估或产品开发。代表其行事的自动化系统也在此范围内。单纯依照
+第 5 条公开发布，不构成有针对性的提供。
+
+有限的用户委托服务处理例外：不代表被排除方行事、且其实际用途符合第 2、3 条的
+独立用户，可以为其主动发起的特定任务选用被排除方运营的服务。仅就该任务而言，
+权利人向服务提供方授予狭义、非独占、不可转让的著作权许可：仅在合理必要的范围内，
+为提供用户请求的服务、维护服务安全与完整性或履行适用法律要求而接收、传输、复制、
+处理以及临时留存作品。该例外不允许服务提供方独立利用作品，包括为自身数据集采集、
+模型训练或改进、微调、蒸馏、基准测试、独立评估、营销、销售、再分发或开发无关产品。
+运营或法律所需的留存不等于取得上述额外利用权。该例外不适用于被排除方请求或为其
+利益执行的任务。
+
+提交作品前，独立用户须合理核查服务的适用条款、公开的数据处理规则与可用设置；
+在可行时关闭将作品用于可选模型改进的设置；如已知或理应知道服务将超出上述狭义范围
+利用作品，则不得提交。服务提供方在用户不知情且无法控制情况下的未披露行为，本身
+不使用户自动违约。仅因订阅服务并不会使用户成为被排除方。此为附条件例外，不代表
+对 Claude、Claude Code 或任何 API 套餐的一概许可；若无法合理满足条件，则不得向
+该服务提交作品。法律或其他独立协议所产生的权利，不因本许可而被撤销（见第 6 条）。
+
+5. 分享与修改
+
+可为获准用途免费分享作品及受本许可约束的改编版本。须附本许可全文，保留版权、署名与
+免责说明，标明改动及日期。作品及你对受约束改编版本的贡献须按相同条款向每位接收人提供，
+不得增加限制或扩大对作品的授权。接收人直接从相应权利人取得许可。不得暗示获得背书。
+仅随作品一同分发的独立材料无需采用本许可。
+
+6. 其他权利
+
+本许可不主张取得你的输入、独立软件、论文、数据或输出的所有权。若其中复制了作品受保护的
+部分，本许可仅适用于这些部分。第三方材料和服务遵循各自条款。未授予商标或专利许可。
+适用法律下无需本许可即可行使的权利（包括强制性例外）以及权利人依据其他协议独立授予的
+权利不受影响。
+
+7. 终止
+
+违约时本许可授予的权利自动终止，须立即停止依赖这些权利。仅首次违反保留声明或标明
+改动的义务时，若自发现起 30 日内完全纠正，权利自动恢复。其他恢复须经相关权利人书面同意。
+合规接收人保留各自直接取得的许可。终止不免除既往违约责任。第 6 至 8 条继续有效。
+
+8. 担保及责任
+
+作品按现状提供。在法律允许的最大范围内，权利人和贡献者不作任何担保，包括特定用途
+适用性、适销性和不侵权担保，并排除因作品或其使用造成损失的责任，包括数据、利润或
+业务损失，无论责任依据为何。适用法律禁止排除或限制的责任不受影响。个别条款不可执行时，
+其余条款在法律允许范围内继续有效。

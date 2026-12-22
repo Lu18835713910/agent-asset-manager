@@ -1,9 +1,19 @@
 # Usage examples · 使用示例
 
+## A short handoff check · 简短交付复核
+
+1. Reuse known, authorized files, scripts and folders when the version and purpose fit. Keep independent validation separate. 优先复用已知、获准且版本与用途适合的文件、程序和目录，独立验证单独保留。
+2. If the recipient can verify everything from the reply and needs no file, answer once. 接收方仅凭回复即可复核且无需文件时，一次答复即可。
+3. If files are required, verify an existing package against the current scope, version and evidence before reusing it. Handoff grants no extra permission to read, change or send data. 需要文件时，先按本次范围、版本和证据核对旧包。交接不扩大读取、处置或传输权限。
+
+For example, if two readings are 10 and 20, a report claiming equality is wrong even if its checksum matches a template. Correct the authorized draft, reopen it and verify the total (30), unequal readings and references. Keep the failure record and independent review copy. A small edit needs no separate audit report.
+
+例如，两项读数为 10 和 20，即使报告与模板的摘要一致，声称两值相等仍然有误。在授权内修正草稿，回读确认合计为 30、两值不同且引用有效。保留失败记录和独立审阅件。小改动无需另写审计报告。
+
 照常描述任务即可。以下是期望行为，实际结果取决于宿主与模型。先确认许可和输入范围，不要在真实项目中进行冒烟试验。
 
 
-AAM has no commands. You work normally; the rule file is always present (where installed) and the skill is either selected by the host when a task matches its description or invoked by you by name.
+AAM has no commands. You work normally; rule loading depends on host configuration and the skill is either selected by the host when a task matches its description or invoked by you by name.
 
 The examples below are generic. They describe **expected behavior**, not guaranteed behavior — AAM is a soft constraint and has not been benchmarked. A smoke test with synthetic files is at the end.
 

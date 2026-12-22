@@ -2,6 +2,11 @@
 
 All notable changes to Agent Asset Manager (AAM). Dates are in GMT+8.
 
+## Unreleased · 待审
+
+- Document reuse, reply-only reviews, package validation and readback. Separate later host observations from release tests. No changes to installed text, installation, rollback or licensing.
+- 补充复用、纯回复审议、交接包核验及回读指南，区分候选观察与发布测试。安装正文、安装和回退流程、许可证均未改变。
+
 ## V1.0 · v1.0.0 · Pre-release / 预发布
 
 - First public pre-release. The two Chinese T3 v0.2.3 texts, installer and rollback code blocks, examples and Git attributes retain their r7 bytes.

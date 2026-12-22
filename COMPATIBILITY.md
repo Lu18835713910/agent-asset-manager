@@ -1,5 +1,21 @@
 # Compatibility · 兼容性与证据范围
 
+## Candidate observations
+
+**后续候选观察 · AAM-018 / 019**　下表记录同一小型合成任务，含 WorkBuddy 补测。候选加了来源标记，技能使用独立名称。三份终稿均修正了错误结论和引用，保留同文不同职责的材料。没有干净对照，不能量化收益。
+
+The marked candidate used a distinct skill name. All three saved summaries corrected the sample comparison and references while retaining separate evidence roles. This small exercise had no clean control group.
+
+| Host | Observed path · 实际路径 | Limit · 限制 |
+|---|---|---|
+| Codex | A project marker reached the model. The CLI saved the final answer from supplied inputs. 项目标记生效，外层提供输入并通过 CLI 保存答复。 | Native file tools failed. No verified start or stop receipt. 文件工具失败，未确认原生事件。 |
+| WorkBuddy | The follow-up read both files explicitly, updated the draft and read it back. 补测显式读取规则和技能，写入后回读。 | The workspace differed from the fixture. Skill selection failed twice. 工作目录不同，两次技能调用失败。 |
+| OmicOS | Session records showed both rules, an explicit skill call, a write and a readback. 两层规则并存，显式技能调用及写后回读有记录。 | The integrity check passed in warning mode. The reviewer timed out. 完整性检查通过，审阅超时。 |
+
+No automatic enforcement was established. External checks, MCP tools, hooks and native plugins are outside the V1 installation. 未验收自动强制执行，V1 不安装外部核验器、MCP、Hook 或原生插件。
+
+## Release evidence · 发布时证据
+
 本文为发布时的历史记录。DOC 表示宿主文档，STATIC 表示文件或设置检查，SYNTH 表示合成场景，HOST-EVID 表示单机真实会话观察。文件安装、宿主发现、会话实际加载和模型遵从是不同问题。
 
 历史 F4 文件级验证在 Windows PowerShell 5.1 合成目录中通过 11/11，使用较早片段。r7 的 118/118 是隔离合成断言，未重做三宿主集成。WorkBuddy 和 OmicOS 各有一次限定发现会话。真实跨平台行为、自动触发和效率收益均未充分验证。

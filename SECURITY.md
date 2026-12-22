@@ -1,5 +1,15 @@
 # Security Boundary · 安全边界
 
+## Before relying on a check · 如何判断检查结果
+
+A matching file list cannot establish that a report interprets the data correctly. Reopen the delivered version and check important claims against the source. Missing events, timeouts and failed reads leave the relevant checks unverified. A successful process exit alone is insufficient.
+
+For optional integrations, keep the expected scope outside the producing model. Do not accept arbitrary paths from tool calls. Avoid following links or reopening an unchecked replacement. Keep credentials, session stores, traces and backups out of shared packages. Use the host’s normal trust controls.
+
+清单一致不能证明结论正确。回读实际交付版本，用原始依据复核关键结论。无事件、超时或读取失败时，将对应项目标为未核实。进程退出成功不能单独证明任务完成。
+
+可选集成应由独立调用方确定预期范围，拒绝工具传入的任意路径，防止跟随链接或重新打开未经核验的替换文件。凭据、会话库、运行轨迹及备份不随包外发。保留宿主正常信任机制。
+
 使用前先检查任务授权、项目内容、宿主权限和[许可](LICENSE)。AAM 不提供沙箱。请勿在公开问题中上传私人资料。
 
 

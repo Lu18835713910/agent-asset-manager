@@ -24,10 +24,16 @@ Choose one host and one scope. Check for existing copies first. Follow the [inst
 | Host | Start here | What to verify |
 | --- | --- | --- |
 | WorkBuddy | Install §2 · project rule and Skill | Trust prompts and duplicate global copies. The observed session did not independently establish the Skill source. |
-| Codex | Install §3 · AGENTS.md and Skill | Back up and append to existing instructions. Never delete your own AGENTS.md. Runtime loading (D-CX) remains NOT_TESTED. |
+| Codex | Install §3 · AGENTS.md and Skill | Back up and append to existing instructions. Never delete your own AGENTS.md. The original D-CX discovery test was not run. |
 | OmicOS | Install §4 · workspace Skill | Rescan the workspace. A global Skill with the same name shadowed the workspace copy in the observed session. |
 
 Try the [three synthetic examples](docs/USAGE_EXAMPLES.md). A listed name shows discovery. Use a source path or session metadata to identify the loaded copy. If unavailable, report it as unobservable. Follow [rollback instructions](docs/UNINSTALL.md) for your installation mode.
+
+## Check the delivered result
+
+Start with the current inputs and the recipient’s needs. Before handoff, reopen the saved result, follow its links and compare the key claim with its source. If a write failed, say what remains unsaved.
+
+In a later [candidate trial](COMPATIBILITY.md#candidate-observations), all three final summaries were correct. Codex needed an external file workflow, WorkBuddy used manual reads, and OmicOS loaded the candidate alongside the global rule. No host demonstrated reliable automatic review across tasks. V1 still installs only the two Markdown files.
 
 ## Evidence and limits
 

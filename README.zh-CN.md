@@ -26,10 +26,16 @@
 | 宿主 | 安装入口 | 核验重点 |
 | --- | --- | --- |
 | WorkBuddy | 安装指南 §2 · 项目规则与 Skill | 留意信任提示和全局重复副本。已有会话未能独立确认 Skill 来源。 |
-| Codex | 安装指南 §3 · AGENTS.md 与 Skill | 已有规则先备份再追加，切勿删除自己的 AGENTS.md。运行时加载 D-CX 仍为 NOT_TESTED。 |
+| Codex | 安装指南 §3 · AGENTS.md 与 Skill | 已有规则先备份再追加，切勿删除自己的 AGENTS.md。原 D-CX 发现测试未执行。 |
 | OmicOS | 安装指南 §4 · 工作区 Skill | 重新扫描工作区。已观察到全局同名 Skill 遮蔽工作区副本。 |
 
 尝试[三个合成示例](docs/USAGE_EXAMPLES.md)。列表出现名称只说明宿主发现了它。请用来源路径或会话元数据核对实际加载的副本，无法确认时记为不可观测。卸载时按安装方式查看[回退说明](docs/UNINSTALL.md)。
+
+## 交付前核对实际文件
+
+先看当前输入和接收方需要什么。交付前重新打开已保存的结果，检查链接，并用原始依据核对关键结论。写入失败时，明确说明哪些修改尚未保存。
+
+后续[候选测试](COMPATIBILITY.md#candidate-observations)的三份终稿均正确。Codex 依赖外层文件流程，WorkBuddy 显式读取文本，OmicOS 同时加载候选与全局规则。三端均未证明跨任务自动复核可靠。V1 仍只安装两份 Markdown 文件。
 
 ## 验证与限制
 

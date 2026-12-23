@@ -2,10 +2,20 @@
 
 All notable changes to Agent Asset Manager (AAM). Dates are in GMT+8.
 
-## Unreleased · 待审
+## V1.1 · v1.1.0 · 2026-12-23
 
-- Document reuse, reply-only reviews, package validation and readback. Separate later host observations from release tests. No changes to installed text, installation, rollback or licensing.
-- 补充复用、纯回复审议、交接包核验及回读指南，区分候选观察与发布测试。安装正文、安装和回退流程、许可证均未改变。
+- **Core text upgrade (`9,378 B` combined, `-12.8%` vs `v1.0.0` `10,756 B`)**:
+  - `rules/AGENT-ASSET-RULES.md` (`3,564 B`, SHA-256 `2dcbf3156af4c89ce08b54710740a7fa2936180e371be4d00fbab1b1f48a15bb`) and `skills/agent-asset-manager/SKILL.md` (`5,814 B`, SHA-256 `67b8cc7571f7790935159d9b9c5c40987459866f74489252f6b7fe4a53da9183`).
+  - Added explicit 6-item Anti-Slop Hard Bans: no leftover `tmp_*`/`check_*`/`*.bak`/`__pycache__` (default `python -B`, out-of-tree temp files cleaned to zero before delivery); in-place updates instead of `*_v1`/`*_v2`/`*_final` version sprawl; no fragmented handoff splits or needless ZIPs; no boilerplate asset-closure templates on small tasks; no self-referential total-directory byte counts inside deliverables; no telegraphic omission of scientific/statistical qualifiers (`n`, `ddof`, scope limits).
+  - Clarified positive vs negative file-access boundary: explicitly authorized task inputs (including `.tmp`/`.cache`/`.log`) are read normally, while unmentioned/unauthorized `.env`/`token`/`key`/`secret`/`.cache`/unknown-owner files must never be opened to inspect ownership or relevance.
+  - Added two-tier communication density: natural, complete replies for humans; high-density, zero-fluff single-document convergence + explicit "upload only these N files" checklist + copy-pasteable execution prompt for remote/web AI handoffs.
+- **Antigravity native plugin bundle (`antigravity-plugin/`)**:
+  - Plain-text bundle (`plugin.json` + byte-identical `rules/AGENTS.md` and `skills/agent-asset-manager/SKILL.md`) for single-toggle installation on Antigravity; no MCP servers, no hooks, no background daemons.
+- **Optional standalone read-only verifier (`tools/verify_delivery.py`)**:
+  - Zero-dependency Python stdlib script (never installed automatically) providing `--quick` anti-slop/link hygiene check, `--check-install` cross-host drift detection, and strict manifest hash/link verification.
+- **Documentation & compatibility updates**:
+  - Updated bilingual `README.md`, `README.zh-CN.md`, `COMPATIBILITY.md`, `SECURITY.md`, `docs/INSTALL.md`, and `docs/UNINSTALL.md` with exact `v1.1.0` SHA-256 anchors, Antigravity native plugin guidance, and WorkBuddy 5.13.2 real-host findings. License (`LicenseRef-AAM-NC-AX-1.0`) unchanged.
+- **中文摘要**：发布 `v1.1.0`。规则与技能合并体积降至 `9,378 B`（较 `v1.0.0` 精简 `12.8%`），新增六条反冗余硬黑名单、原位更新与本轮临时物清零、对人自然/跨 AI 单主卷极简提交双层密度、正反权限与防偷看未知凭据文件条款，新增纯文本 `antigravity-plugin/` 原生插件包与零依赖按需只读校验脚本 `tools/verify_delivery.py`，并同步更新全部双语文档与 SHA-256 哈希锚点；许可证不变。
 
 ## V1.0 · v1.0.0 · Pre-release / 预发布
 

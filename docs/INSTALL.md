@@ -31,22 +31,53 @@ The examples use Windows PowerShell 5.1 on Windows (the hosts' common platform).
 
 | Host | Project / workspace scope (recommended) | User / global scope (optional) |
 |---|---|---|
-| WorkBuddy (desktop) | `.codebuddy/rules/agent-asset-rules.md` + `.workbuddy/skills/agent-asset-manager/SKILL.md` | `%USERPROFILE%\.workbuddy\rules\agent-asset-rules.md` + `%USERPROFILE%\.workbuddy\skills\agent-asset-manager\SKILL.md` |
+| Antigravity (desktop) | `.agents\plugins\agent-asset-manager\` (copy `antigravity-plugin\` bundle) | `%USERPROFILE%\.gemini\config\plugins\agent-asset-manager\` |
+| WorkBuddy (desktop) | `.codebuddy/rules/agent-asset-rules.md` + `.workbuddy/skills/agent-asset-manager/SKILL.md` (check `.codebuddy/skills/` if `Skill` tool does not list it) | `%USERPROFILE%\.workbuddy\rules\agent-asset-rules.md` + `%USERPROFILE%\.workbuddy\skills\agent-asset-manager\SKILL.md` |
 | Codex | `AGENTS.md` (new or marked append) + `.agents\skills\agent-asset-manager\SKILL.md` | `%USERPROFILE%\.codex\AGENTS.md` + `%USERPROFILE%\.agents\skills\agent-asset-manager\SKILL.md` |
 | OmicOS | `skills\agent-asset-manager\SKILL.md` inside the workspace | `%USERPROFILE%\.omicos\AGENTS.md` (rule) + an `OMICOS_SKILL_ROOTS` skill root (advanced) |
 
 Project scope touches only files inside that project directory — no administrator rights, no global changes, and removal is deleting what you copied. Details, precedence and limits per host: [COMPATIBILITY.md](../COMPATIBILITY.md).
 
-Expected SHA-256 of the two source files (check with `Get-FileHash -Algorithm SHA256 -Path <file>`):
+Expected SHA-256 of the `v1.1.0` source files (check with `Get-FileHash -Algorithm SHA256 -Path <file>`):
 
 ```text
-rules/AGENT-ASSET-RULES.md              cd424491c0d7a511079ecf85dc8e9ee479a9d6dfdbce5756737154129cd04b53
-skills/agent-asset-manager/SKILL.md      9c5368570d5687d0a1efd95181cb92998d1440c62906117e265688e11beefcf3
+rules/AGENT-ASSET-RULES.md              2dcbf3156af4c89ce08b54710740a7fa2936180e371be4d00fbab1b1f48a15bb
+skills/agent-asset-manager/SKILL.md     67b8cc7571f7790935159d9b9c5c40987459866f74489252f6b7fe4a53da9183
+antigravity-plugin/plugin.json          5f121a8ea47bd51905ba931e74bdb9061abeff2ce629eca10596407b773695a8
+tools/verify_delivery.py                2ef6667e8818aa8bc4b153fb1e5ece915693841bf65a0226316229aeb5086f22
 ```
 
 Each PowerShell block below starts by setting `$repo` (where you downloaded or cloned this repository) and `$proj` (your project). Adjust both before running it.
 
-## 2. WorkBuddy (desktop) · 2. WorkBuddy 桌面版
+## 2. Antigravity (desktop) · 2. Antigravity 桌面版
+
+推荐使用原生插件整包 `antigravity-plugin\`（纯文本，无 Hook/MCP/后台进程），支持在 Antigravity 界面中一键同步启停 `Rule + Skill`。复制到项目 `.agents\plugins\agent-asset-manager\`（推荐）或全局 `%USERPROFILE%\.gemini\config\plugins\agent-asset-manager\`；若本机同时安装了 Codex 全局 `~/.agents/skills/agent-asset-manager/SKILL.md`，请保持两处为同一版本，避免新旧混跑。
+
+```powershell
+$ErrorActionPreference = 'Stop'
+$repo = "C:\path\to\agent-asset-manager"
+$proj = "C:\path\to\your-project"
+$dst  = Join-Path $proj ".agents\plugins\agent-asset-manager"
+$src  = Join-Path $repo "antigravity-plugin"
+$aamRuleHash  = "2dcbf3156af4c89ce08b54710740a7fa2936180e371be4d00fbab1b1f48a15bb"
+$aamSkillHash = "67b8cc7571f7790935159d9b9c5c40987459866f74489252f6b7fe4a53da9183"
+$aamPlugHash  = "5f121a8ea47bd51905ba931e74bdb9061abeff2ce629eca10596407b773695a8"
+
+if (Test-Path -LiteralPath $dst) { throw "Target plugin directory already exists: $dst. Nothing was written." }
+if ((Get-FileHash -Algorithm SHA256 -LiteralPath (Join-Path $src "plugin.json")).Hash.ToLowerInvariant() -ne $aamPlugHash) { throw "plugin.json SHA-256 mismatch." }
+if ((Get-FileHash -Algorithm SHA256 -LiteralPath (Join-Path $src "rules\AGENTS.md")).Hash.ToLowerInvariant() -ne $aamRuleHash) { throw "rules/AGENTS.md SHA-256 mismatch." }
+if ((Get-FileHash -Algorithm SHA256 -LiteralPath (Join-Path $src "skills\agent-asset-manager\SKILL.md")).Hash.ToLowerInvariant() -ne $aamSkillHash) { throw "SKILL.md SHA-256 mismatch." }
+
+New-Item -ItemType Directory -Force -Path (Join-Path $dst "rules"), (Join-Path $dst "skills\agent-asset-manager") | Out-Null
+[IO.File]::Copy((Join-Path $src "plugin.json"), (Join-Path $dst "plugin.json"), $false)
+[IO.File]::Copy((Join-Path $src "rules\AGENTS.md"), (Join-Path $dst "rules\AGENTS.md"), $false)
+[IO.File]::Copy((Join-Path $src "skills\agent-asset-manager\SKILL.md"), (Join-Path $dst "skills\agent-asset-manager\SKILL.md"), $false)
+Get-FileHash -Algorithm SHA256 -Path (Join-Path $dst "plugin.json"), (Join-Path $dst "rules\AGENTS.md"), (Join-Path $dst "skills\agent-asset-manager\SKILL.md")
+```
+
+For global scope, replace `$dst` with `Join-Path $env:USERPROFILE ".gemini\config\plugins\agent-asset-manager"`. Verify cross-host consistency anytime with `python -I -B tools/verify_delivery.py --check-install "$proj"`.
+
+## 3. WorkBuddy (desktop) · 3. WorkBuddy 桌面版
 
 项目规则放入 `.codebuddy/rules`，Skill 放入 `.workbuddy/skills/agent-asset-manager`。先核对两个目标都不存在。使用下方项目片段，复制后分别核验。仅在明确选择用户级时，把路径换成下方用户级变量。打开含配置的文件夹可能提示信任，受限模式会限制加载。仅信任已检查的项目。宿主会记录工作区、信任与会话信息。
 
@@ -61,8 +92,8 @@ $rule  = Join-Path $proj ".codebuddy\rules\agent-asset-rules.md"
 $skill = Join-Path $proj ".workbuddy\skills\agent-asset-manager\SKILL.md"
 $srcRule  = Join-Path $repo "rules\AGENT-ASSET-RULES.md"
 $srcSkill = Join-Path $repo "skills\agent-asset-manager\SKILL.md"
-$aamRuleHash  = "cd424491c0d7a511079ecf85dc8e9ee479a9d6dfdbce5756737154129cd04b53"
-$aamSkillHash = "9c5368570d5687d0a1efd95181cb92998d1440c62906117e265688e11beefcf3"
+$aamRuleHash  = "2dcbf3156af4c89ce08b54710740a7fa2936180e371be4d00fbab1b1f48a15bb"
+$aamSkillHash = "67b8cc7571f7790935159d9b9c5c40987459866f74489252f6b7fe4a53da9183"
 
 # Pre-check targets and source files before writing anything.
 # Same SHA-256 as section 1 = already installed; different SHA-256 = conflict to inspect and merge yourself.
@@ -104,7 +135,7 @@ $rule  = Join-Path $env:USERPROFILE ".workbuddy\rules\agent-asset-rules.md"
 $skill = Join-Path $env:USERPROFILE ".workbuddy\skills\agent-asset-manager\SKILL.md"
 ```
 
-## 3. Codex · 3. Codex
+## 4. Codex · 4. Codex
 
 项目级有两条互斥路径。没有 `AGENTS.md` 时用第一段创建。已有文件时只用第二段，确保原文为 UTF-8（可带 BOM），先备份并核验，再追加带标记的规则块，回读确认后复制 Skill。备份名为 `AGENTS.md.before-aam.bak`。发现已有标记、同名 Skill、备份、异常编码或内容冲突时停止。保留 T3 标记原样。
 
@@ -124,8 +155,8 @@ $bak    = "$agents.before-aam.bak"
 $skill  = Join-Path $proj ".agents\skills\agent-asset-manager\SKILL.md"
 $srcRule  = Join-Path $repo "rules\AGENT-ASSET-RULES.md"
 $srcSkill = Join-Path $repo "skills\agent-asset-manager\SKILL.md"
-$aamRuleHash  = "cd424491c0d7a511079ecf85dc8e9ee479a9d6dfdbce5756737154129cd04b53"
-$aamSkillHash = "9c5368570d5687d0a1efd95181cb92998d1440c62906117e265688e11beefcf3"
+$aamRuleHash  = "2dcbf3156af4c89ce08b54710740a7fa2936180e371be4d00fbab1b1f48a15bb"
+$aamSkillHash = "67b8cc7571f7790935159d9b9c5c40987459866f74489252f6b7fe4a53da9183"
 
 # Stop if AGENTS.md, the skill, or an AAM backup already exists. Nothing is written.
 if ((Test-Path -LiteralPath $agents) -or (Test-Path -LiteralPath $skill) -or (Test-Path -LiteralPath $bak)) {
@@ -159,10 +190,10 @@ $proj         = "C:\path\to\your-project"
 $agents       = Join-Path $proj "AGENTS.md"
 $bak          = "$agents.before-aam.bak"
 $skill        = Join-Path $proj ".agents\skills\agent-asset-manager\SKILL.md"
-$begin        = "<!-- AAM v0.2.3-T3 BEGIN -->"
-$end          = "<!-- AAM v0.2.3-T3 END -->"
-$aamRuleHash  = "cd424491c0d7a511079ecf85dc8e9ee479a9d6dfdbce5756737154129cd04b53"
-$aamSkillHash = "9c5368570d5687d0a1efd95181cb92998d1440c62906117e265688e11beefcf3"
+$begin        = "<!-- AAM v1.1.0 BEGIN -->"
+$end          = "<!-- AAM v1.1.0 END -->"
+$aamRuleHash  = "2dcbf3156af4c89ce08b54710740a7fa2936180e371be4d00fbab1b1f48a15bb"
+$aamSkillHash = "67b8cc7571f7790935159d9b9c5c40987459866f74489252f6b7fe4a53da9183"
 $srcRule      = Join-Path $repo "rules\AGENT-ASSET-RULES.md"
 $srcSkill     = Join-Path $repo "skills\agent-asset-manager\SKILL.md"
 
@@ -255,7 +286,7 @@ Start a **new Codex session** in the project afterwards and check the skill sele
 
 **Real-host loading status (Codex).** The documented Codex snippets have been checked at file level on synthetic fixtures with Windows PowerShell 5.1 (copy, repeat/conflict refusal and uninstall outcomes); **loading the project rule and skill in a real Codex session has NOT been tested**, and a project-bound entry may not be available in every Codex edition. Verify in a new session as in §5 and do not assume file-level checks prove runtime loading.
 
-## 4. OmicOS · 4. OmicOS
+## 5. OmicOS · 5. OmicOS
 
 工作区只复制 Skill 到 `skills/agent-asset-manager/SKILL.md`。进入 Skills 页面，核对工作区与执行位置，重新扫描，选择在新会话中使用，检查工具调用及实际来源。更高优先级的全局同名副本可能遮蔽工作区副本。普通操作可能留下宿主元数据和日志。
 
@@ -270,7 +301,7 @@ $repo  = "C:\path\to\agent-asset-manager"
 $ws    = "C:\path\to\your-omicos-workspace"
 $skill = Join-Path $ws "skills\agent-asset-manager\SKILL.md"
 $srcSkill = Join-Path $repo "skills\agent-asset-manager\SKILL.md"
-$aamSkillHash = "9c5368570d5687d0a1efd95181cb92998d1440c62906117e265688e11beefcf3"
+$aamSkillHash = "67b8cc7571f7790935159d9b9c5c40987459866f74489252f6b7fe4a53da9183"
 
 if (Test-Path -LiteralPath $skill) {
     throw "Skill target already exists. Nothing was written. Compare its SHA-256 with section 1 (identical = already installed; different = conflict); do not overwrite."
@@ -307,7 +338,7 @@ Keep three outcomes separate throughout this section: **file installation** (a h
 
 Nothing takes effect in an already-running conversation. Start a **new session** in the target project/workspace and check:
 
-1. **Rule is visible** — ask: “List the project rules you can currently see, just the key points; do not read files outside this workspace.” Expect the AAM rule's title (`Agent 资产规则 v0.2.3 T3`) or its first bullets (Work First … / 最小充分交付 …).
+1. **Rule is visible** — ask: “List the project rules you can currently see, just the key points; do not read files outside this workspace.” Expect the AAM rule's title (`Agent 资产规则 v1.1.0`) or its first bullets (Work First … / 先复用、原位更 …).
 2. **Skill is discoverable** — WorkBuddy: skill list shows `agent-asset-manager`; Codex: skill selector or `$agent-asset-manager`; OmicOS: Skills page lists it for this workspace.
 3. **Explicit invocation works** — ask explicitly: “Please use the `agent-asset-manager` skill to review the wrap-up of this task: …” (Codex: type `$agent-asset-manager`). The agent should respond with AAM-style read-only suggestions, not deletions.
 4. **Optional smoke test** — copy `examples/smoke-test/` to a scratch folder and run the three checks in [USAGE_EXAMPLES.md](USAGE_EXAMPLES.md). It contains synthetic files only.

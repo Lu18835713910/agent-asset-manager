@@ -1,0 +1,12 @@
+{
+  "name": "agent-asset-manager",
+  "displayName": "Agent Asset Manager",
+  "version": "1.1.0",
+  "description": "Lightweight, anti-slop asset governance for coding and scientific agents: reuse & update in place, clean own temp files to zero, protect research evidence & scientific precision, and build minimal-file cross-AI handoffs.",
+  "repository": "https://github.com/Lu18835713910/agent-asset-manager",
+  "suggestedPrompts": [
+    "核对当前交付文档的相对链接与原始数据一致性，确认目录无临时文件与多版本草稿残留",
+    "将当前阶段真值、小型源数据与排障证据收敛为最少必传文件清单及高密度跨 AI 执行指令",
+    "只读检查当前工作区与跨宿主 AAM 安装一致性及冗余候选（不自动删除）"
+  ]
+}

@@ -31,7 +31,7 @@ Keep using sandboxing, approval prompts, least-privilege accounts, version contr
 维护只读，只给建议。已有授权的原任务可正常创建、修改及收尾。保护正式成果、失败证据、独立副本、共享资源和写前备份。不能仅凭同哈希、闲置或无明显引用删除文件。消费者不明先保留，系统性异常停止维护。
 
 
-The frozen v0.2.3 (T3) rule and skill state, among other things:
+The v1.1.0 rule and skill state, among other things:
 
 - **AAM's own maintenance is read-only and suggestion-only.** It never adds, expands, replaces or presumes authorization, and it never deletes, quarantines, migrates, uploads, compresses, replaces or otherwise disposes of historical assets.
 - **No permission shortcuts.** When a tool is missing or access is denied: keep the object, do not elevate privileges, do not change ACLs, do not stop processes, do not change configuration.
@@ -45,7 +45,7 @@ The frozen v0.2.3 (T3) rule and skill state, among other things:
 复制文本或追加标记块，不安装运行时、守护程序、钩子和计划任务。宿主可能写入自身状态。复制前审阅所有将被加载的文本。
 
 
-- No executable code, scripts, hooks, plugins, MCP servers, daemons, or scheduled/automated jobs are installed or registered.
+- No hooks, MCP servers, daemons, or scheduled/automated jobs are installed or registered. Core installation remains plain-text Markdown (`rules/AGENT-ASSET-RULES.md` + `skills/agent-asset-manager/SKILL.md`, or the plain-text `antigravity-plugin/` bundle containing only those two files plus `plugin.json`). The repository also includes an optional, zero-dependency, read-only script (`tools/verify_delivery.py`) that is never installed automatically and runs only when explicitly invoked by the user.
 - No host setting is rewritten: no `config.toml`, `settings.json`, sandbox mode, approval policy, permission prompt, environment variable or registry value is touched by AAM's own files. (One optional advanced OmicOS global setup in [COMPATIBILITY.md](COMPATIBILITY.md) involves a user-chosen environment variable; that is your change, done explicitly by you, and is not required for project/workspace scope.)
 - Hosts may create their own workspace, trust, session or trajectory records when you open or use a project (WorkBuddy writes under `%USERPROFILE%\.workbuddy\`; OmicOS writes under `%USERPROFILE%\.omicos\`; see [COMPATIBILITY.md](COMPATIBILITY.md)). Those are host-managed, not written by AAM's instructions, and are not removed by the uninstall snippets.
 - No network access, telemetry, analytics, accounts or credentials are involved.
@@ -54,13 +54,13 @@ The frozen v0.2.3 (T3) rule and skill state, among other things:
 
 ## 4. Context cost and footprint · 4. 上下文与文件成本
 
-规则占 3,380 字节，Skill 占 7,376 字节。实际上下文占用取决于宿主。安装可能生成备份。写入不是事务，失败后核对当前文件，保留用户修改和必要诊断。
+规则占 3,564 字节，Skill 占 5,814 字节（较 v1.0.0 合计精简 12.8%）。实际上下文占用取决于宿主。安装可能生成备份。写入不是事务，失败后核对当前文件，保留用户修改和必要诊断。
 
 
-Installing adds **10,756 bytes** of text (rule 3,380 bytes + skill 7,376 bytes).
+Installing adds **9,378 bytes** of text (rule 3,564 bytes + skill 5,814 bytes, `12.8%` smaller than `v1.0.0`).
 
 - The rule file is loaded into every session where it applies. In token terms this is a small but non-zero recurring cost.
-- The skill's full body (7,376 bytes) is loaded only when the host selects the skill; its short description appears in the skill list.
+- The skill's full body (5,814 bytes) is loaded only when the host selects the skill; its short description appears in the skill list.
 - Removal pre-checks every target before the first deletion or write: rule file and `SKILL.md` must match AAM's SHA-256, the appended Codex block body must still equal AAM's exact rule text (any edit inside the block stops the snippet with nothing changed), and the skill folder is removed only if it is empty — never recursively. A pre-install `AGENTS.md` backup is restored only when the file is still byte-for-byte that backup plus AAM's block, and the backup is **always kept** for you to review and delete yourself (including after a verified restore — it is never auto-deleted); after an edit (or when the backup cannot be confirmed as AAM's untouched copy) only the AAM block is removed, your edits stay (a UTF-8 BOM is preserved; UTF-16 / non-UTF-8 files are refused with nothing changed) and the backup is kept (see [docs/UNINSTALL.md](docs/UNINSTALL.md)).
 
 ## 5. Supply-chain integrity · 5. 来源完整性
@@ -68,12 +68,16 @@ Installing adds **10,756 bytes** of text (rule 3,380 bytes + skill 7,376 bytes).
 复制前后按下方 SHA-256 核验。Git 属性禁用自动换行转换，仍应注意编辑器改写。哈希不符时停止。哈希匹配只能核对内容，不能替代对来源的信任。
 
 
-This repository contains only Markdown and plain-text files. Verify what you copy:
+Verify what you copy against these `v1.1.0` LF SHA-256 hashes:
 
 ```text
-cd424491c0d7a511079ecf85dc8e9ee479a9d6dfdbce5756737154129cd04b53  rules/AGENT-ASSET-RULES.md
-9c5368570d5687d0a1efd95181cb92998d1440c62906117e265688e11beefcf3  skills/agent-asset-manager/SKILL.md
+2dcbf3156af4c89ce08b54710740a7fa2936180e371be4d00fbab1b1f48a15bb  rules/AGENT-ASSET-RULES.md
+67b8cc7571f7790935159d9b9c5c40987459866f74489252f6b7fe4a53da9183  skills/agent-asset-manager/SKILL.md
+5f121a8ea47bd51905ba931e74bdb9061abeff2ce629eca10596407b773695a8  antigravity-plugin/plugin.json
+2ef6667e8818aa8bc4b153fb1e5ece915693841bf65a0226316229aeb5086f22  tools/verify_delivery.py
 ```
+
+`antigravity-plugin/rules/AGENTS.md` and `antigravity-plugin/skills/agent-asset-manager/SKILL.md` are byte-identical to `rules/AGENT-ASSET-RULES.md` and `skills/agent-asset-manager/SKILL.md` respectively.
 
 After copying, compare the SHA-256 of the installed files with the values above (for example `Get-FileHash -Algorithm SHA256 <file>` in PowerShell or `sha256sum <file>` on POSIX). If they differ, stop and investigate before using the host. The repository's `.gitattributes` (`* -text`) tells Git not to convert line endings, so fixed-hash files and example files keep their original LF bytes under any `core.autocrlf` setting; it does not relax any hash check.
 

@@ -11,11 +11,12 @@ Choose the procedure for the original installation mode. Preserve an independent
 > 3. **Never restore an old backup over newer edits — and never delete a backup automatically.** `AGENTS.md.before-aam.bak` is restored only when the current `AGENTS.md` is byte-for-byte the backup plus AAM's marked block. If you edited `AGENTS.md` after installing, or the backup cannot be confirmed as AAM's untouched copy, only the AAM block (or the created-rule prefix) is removed and the backup is **kept** for you to inspect and delete yourself. After a verified restore the backup is **also kept** for your review — the snippets never delete it. If you edited anything **inside** the marked block itself, the snippet stops before changing anything (nothing is deleted, the backup is kept) and asks you to inspect the block by hand.
 > 4. **No atomicity guarantee.** The pre-checks run before any change, but the deletions and writes themselves are separate file operations. Each step stops the snippet on a failed read/copy/write/delete or failed post-step verification; changes already made are not rolled back automatically. Re-running the same snippet is **not** a general recovery — pre-checks may stop once `AGENTS.md` was already restored or rewritten. Inspect the state first and follow section 7.
 
-Expected AAM hashes (the same as in [INSTALL.md](INSTALL.md)):
+Expected `v1.1.0` AAM hashes (the same as in [INSTALL.md](INSTALL.md); if uninstalling an earlier `v1.0.0` copy, use `cd424491...` / `9c536857...` and `<!-- AAM v0.2.3-T3 BEGIN/END -->`):
 
 ```text
-rule  AGENT-ASSET-RULES.md              cd424491c0d7a511079ecf85dc8e9ee479a9d6dfdbce5756737154129cd04b53
-skill SKILL.md                          9c5368570d5687d0a1efd95181cb92998d1440c62906117e265688e11beefcf3
+rule   AGENT-ASSET-RULES.md             2dcbf3156af4c89ce08b54710740a7fa2936180e371be4d00fbab1b1f48a15bb
+skill  SKILL.md                         67b8cc7571f7790935159d9b9c5c40987459866f74489252f6b7fe4a53da9183
+plugin antigravity-plugin/plugin.json   5f121a8ea47bd51905ba931e74bdb9061abeff2ce629eca10596407b773695a8
 ```
 
 **Encoding and BOM:** the snippets handle `AGENTS.md` as UTF-8 bytes — with or without a UTF-8 BOM. A BOM is preserved when the block (or rule prefix) is removed; UTF-16 or invalid UTF-8 files are refused with no change instead of being rewritten or garbled.
@@ -29,6 +30,7 @@ skill SKILL.md                          9c5368570d5687d0a1efd95181cb92998d1440c6
 
 | Host | Scope | Remove (after the pre-check passes) |
 |---|---|---|
+| Antigravity | Project / User | Verify SHA-256 of `plugin.json`, `rules\AGENTS.md`, and `skills\agent-asset-manager\SKILL.md` inside `.agents\plugins\agent-asset-manager` (or `%USERPROFILE%\.gemini\config\plugins\agent-asset-manager`), delete those 3 files, and remove empty subfolders one by one (never recursively). |
 | WorkBuddy | Project | the file `.codebuddy\rules\agent-asset-rules.md` (SHA-256 must match AAM's) and the file `.workbuddy\skills\agent-asset-manager\SKILL.md` (SHA-256 must match AAM's); then remove the `agent-asset-manager` folder only if it is empty |
 | WorkBuddy | User | `%USERPROFILE%\.workbuddy\rules\agent-asset-rules.md` and `%USERPROFILE%\.workbuddy\skills\agent-asset-manager\SKILL.md`, same hash and empty-folder conditions |
 | Codex | Project | a created `AGENTS.md` only if byte-identical to the AAM rule; an appended block (verified backup restore when untouched, otherwise block-only removal — the backup is **always kept**); and `.agents\skills\agent-asset-manager\SKILL.md`, folder only if empty |
@@ -47,8 +49,8 @@ $proj         = "C:\path\to\your-project"
 $rule         = Join-Path $proj ".codebuddy\rules\agent-asset-rules.md"
 $skillDir     = Join-Path $proj ".workbuddy\skills\agent-asset-manager"
 $skillMd      = Join-Path $skillDir "SKILL.md"
-$aamRuleHash  = "cd424491c0d7a511079ecf85dc8e9ee479a9d6dfdbce5756737154129cd04b53"
-$aamSkillHash = "9c5368570d5687d0a1efd95181cb92998d1440c62906117e265688e11beefcf3"
+$aamRuleHash  = "2dcbf3156af4c89ce08b54710740a7fa2936180e371be4d00fbab1b1f48a15bb"
+$aamSkillHash = "67b8cc7571f7790935159d9b9c5c40987459866f74489252f6b7fe4a53da9183"
 
 # --- Pre-check EVERY target before deleting anything. Any mismatch stops the snippet with nothing changed. ---
 if (Test-Path -LiteralPath $rule) {
@@ -108,8 +110,8 @@ $proj         = "C:\path\to\your-project"
 $agents       = Join-Path $proj "AGENTS.md"
 $skillDir     = Join-Path $proj ".agents\skills\agent-asset-manager"
 $skillMd      = Join-Path $skillDir "SKILL.md"
-$aamRuleHash  = "cd424491c0d7a511079ecf85dc8e9ee479a9d6dfdbce5756737154129cd04b53"
-$aamSkillHash = "9c5368570d5687d0a1efd95181cb92998d1440c62906117e265688e11beefcf3"
+$aamRuleHash  = "2dcbf3156af4c89ce08b54710740a7fa2936180e371be4d00fbab1b1f48a15bb"
+$aamSkillHash = "67b8cc7571f7790935159d9b9c5c40987459866f74489252f6b7fe4a53da9183"
 
 # --- Pre-check EVERY target before deleting anything. Any mismatch stops the snippet with nothing changed. ---
 if (Test-Path -LiteralPath $agents) {
@@ -149,8 +151,8 @@ $proj         = "C:\path\to\your-project"
 $agents       = Join-Path $proj "AGENTS.md"
 $skillDir     = Join-Path $proj ".agents\skills\agent-asset-manager"
 $skillMd      = Join-Path $skillDir "SKILL.md"
-$aamRuleHash  = "cd424491c0d7a511079ecf85dc8e9ee479a9d6dfdbce5756737154129cd04b53"
-$aamSkillHash = "9c5368570d5687d0a1efd95181cb92998d1440c62906117e265688e11beefcf3"
+$aamRuleHash  = "2dcbf3156af4c89ce08b54710740a7fa2936180e371be4d00fbab1b1f48a15bb"
+$aamSkillHash = "67b8cc7571f7790935159d9b9c5c40987459866f74489252f6b7fe4a53da9183"
 
 # --- Pre-check EVERY target before changing anything. ---
 try { $bytes = [IO.File]::ReadAllBytes($agents) } catch { throw "Pre-check failed: AGENTS.md could not be read. Nothing was deleted or modified; inspect it and the path. $($_.Exception.Message)" }
@@ -225,10 +227,10 @@ $agents       = Join-Path $proj "AGENTS.md"
 $bak          = "$agents.before-aam.bak"
 $skillDir     = Join-Path $proj ".agents\skills\agent-asset-manager"
 $skillMd      = Join-Path $skillDir "SKILL.md"
-$begin        = "<!-- AAM v0.2.3-T3 BEGIN -->"
-$end          = "<!-- AAM v0.2.3-T3 END -->"
-$aamRuleHash  = "cd424491c0d7a511079ecf85dc8e9ee479a9d6dfdbce5756737154129cd04b53"
-$aamSkillHash = "9c5368570d5687d0a1efd95181cb92998d1440c62906117e265688e11beefcf3"
+$begin        = "<!-- AAM v1.1.0 BEGIN -->"
+$end          = "<!-- AAM v1.1.0 END -->"
+$aamRuleHash  = "2dcbf3156af4c89ce08b54710740a7fa2936180e371be4d00fbab1b1f48a15bb"
+$aamSkillHash = "67b8cc7571f7790935159d9b9c5c40987459866f74489252f6b7fe4a53da9183"
 
 # --- Pre-check EVERY target before changing anything: AGENTS.md is readable UTF-8, the block exists AND its body is still AAM's exact rule text, SKILL.md is AAM's. ---
 try { $curBytes = [IO.File]::ReadAllBytes($agents) } catch { throw "Pre-check failed: AGENTS.md could not be read. Nothing was deleted or modified; inspect it and the path. $($_.Exception.Message)" }
@@ -349,7 +351,7 @@ $ErrorActionPreference = 'Stop'
 $ws           = "C:\path\to\your-omicos-workspace"
 $skillDir     = Join-Path $ws "skills\agent-asset-manager"
 $skillMd      = Join-Path $skillDir "SKILL.md"
-$aamSkillHash = "9c5368570d5687d0a1efd95181cb92998d1440c62906117e265688e11beefcf3"
+$aamSkillHash = "67b8cc7571f7790935159d9b9c5c40987459866f74489252f6b7fe4a53da9183"
 
 # --- Pre-check the target before deleting anything. ---
 if (Test-Path -LiteralPath $skillMd) {

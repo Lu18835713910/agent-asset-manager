@@ -37,6 +37,18 @@ AAM's frozen text is written in **Simplified Chinese**. Its frontmatter `name` i
 
 ---
 
+## 0. Google Antigravity (desktop) · 0. Antigravity 桌面版（v1.1.0 新增实测）
+
+推荐使用仓库内置的纯文本原生插件整包 `antigravity-plugin/`（项目级复制为 `<project>/.agents/plugins/agent-asset-manager/`，或全局级复制为 `~/.gemini/config/plugins/agent-asset-manager/`），通过单一开关同步启停 `rules/AGENTS.md`（无 YAML 前言原文，上限 24,000 B）与 `skills/agent-asset-manager/SKILL.md`。不含 MCP、Sidecar 或 Hook（Antigravity 用户/工作区级 `hooks.json` 为 `fail-open`，本版明确不启用全局 Hook）。
+
+| | Project scope (recommended) | User / global scope (optional) |
+|---|---|---|
+| Plugin bundle | `<project>/.agents/plugins/agent-asset-manager/` | `~/.gemini/config/plugins/agent-asset-manager/` |
+| Standalone alternative | `<project>/AGENTS.md` + `<project>/.agents/skills/agent-asset-manager/SKILL.md` | `~/.gemini/AGENTS.md` + `~/.agents/skills/agent-asset-manager/SKILL.md` |
+| Evidence | Live `GetAllPlugins` native discovery verified (`disabled: false`, `isGlobal: false`, `rules` + `skills` parsed); 25 isolated blind runs on Windows covering Q&A, 1-line fix, cache reuse/recompute, authorized `.tmp`, complex delivery & cross-AI handoff. Interactive UI toggle requires user action in Customizations UI (`customization://agent-asset-manager`). | Cross-host note: Antigravity unconditionally scans `~/.agents/skills/` from the user's environment (`skills.json` `exclude` does not filter environment-inherited skills). If Codex shares the same OS user, keep `~/.agents/skills/agent-asset-manager/SKILL.md` synchronized to the same version (check with `python -I -B tools/verify_delivery.py --check-install`). |
+
+---
+
 ## 1. WorkBuddy (desktop) · 1. WorkBuddy 桌面版
 
 项目规则位于 `.codebuddy/rules`，项目技能位于 `.workbuddy/skills`。用户级规则与技能位于 `~/.workbuddy` 下相应目录。历史文件检查 4/4。Windows 桌面 5.13.2 打开项目可能提示信任，受限模式会限制项目配置。一次会话中用户级和项目级规则均出现，无法从宿主证据独立确认所用 Skill 副本。信任记录、工作区与会话元数据可能保留。只装一个范围，改变后新建会话。
@@ -62,6 +74,8 @@ Precedence and conflicts:
 - Different WorkBuddy editions differ in paths: the official project page also lists `.codebuddy/skills/` for code-development scenarios, while the desktop application's static check and daily use on the maintainers' machine used `.workbuddy/skills/`. If a skill does not appear in your edition, check your WorkBuddy version's docs/settings; **do not install into both locations at once**.
 - **Workspace trust prompt and host-managed writes** (Windows desktop 5.13.2, observed 2026-12-19): opening a project folder containing `.codebuddy` showed a prompt offering restricted mode (project-level configuration is not loaded; terminal commands are not run automatically) or normal opening; normal opening asked to trust the workspace. WorkBuddy then wrote workspace, trust-decision and session records to `%USERPROFILE%\.workbuddy\` (`workbuddy.db` and `projects\<encoded-path>\`), outside the project directory. These are host-managed records and are not removed by AAM's uninstall snippets.
 - **Skill source with coexisting copies** (observed 2026-12-19): a session reply reported the project-scope skill directory, and the persisted rule context listed both the user-scope and project-scope rule paths (both the frozen text), but the persisted session did not include the host skill-list metadata and the local skill index in `workbuddy.db` listed only the user-scope copy. Which skill copy was loaded is therefore **NOT OBSERVABLE** — do not infer it from a name appearing in a reply; keep one copy per host.
+
+- **v1.1.0 cross-host trial (WorkBuddy desktop 5.13.2, 2026-12-23)**: In an isolated project with `.codebuddy/rules/agent-asset-rules.md` (`v1.1.0` candidate) and `.workbuddy/skills/` while user-scope `v1.0.0` remained installed under `~/.workbuddy`, WorkBuddy loaded the project rule and overrode user-scope `v1.0.0` (converging a 3-file remote handoff into 1 self-contained document with 0 temp/`__pycache__` residue). However, WorkBuddy 5.13.2's built-in `Skill` tool again did **not** discover the project skill under `.workbuddy/skills/` (the model read `SKILL.md` directly instead), matching the earlier `AAM-018/019` observation. Verify `.codebuddy/skills/` or user-scope `~/.workbuddy/skills/` for your WorkBuddy edition, and keep one copy per host.
 
 ## 2. Codex (CLI / desktop) · 2. Codex
 
@@ -136,15 +150,15 @@ Practical impact: the skill's implicit-selection signal is its Chinese `descript
 
 ## 6. Requirements at a glance · 6. 运行要求
 
-规则 3,380 字节，Skill 7,376 字节。AAM 自身不需要运行时、依赖、联网或后台任务。宿主可能另有要求。安装与回退片段仅有 Windows PowerShell 5.1 合成验证。保留 Git 换行属性，编辑器仍可能改变字节。卸载先检查身份，回读验证，保留备份，出错停止。
+规则 3,564 字节，Skill 5,814 字节（合并 9,378 字节，较 v1.0.0 精简 12.8%）。AAM 核心自身不需要运行时、依赖、联网或后台任务；可选只读脚本 `tools/verify_delivery.py` 仅使用 Python 3.10+ 标准库，按需手工运行、不自动安装。保留 Git 换行属性，编辑器仍可能改变字节。卸载先检查身份，回读验证，保留备份，出错停止。
 
 
-| Requirement | AAM |
+| Requirement | AAM (`v1.1.0`) |
 |---|---|
-| Runtime / language / packages | None — plain Markdown/text |
+| Runtime / language / packages | Core: None (plain Markdown/text). Optional `tools/verify_delivery.py`: Python 3.10+ stdlib only |
 | Network at install or use | None from AAM itself |
-| Disk footprint | 10,756 bytes of text (2 files) |
-| Recurring context cost | Rule 3,380 bytes in every session where it applies; skill body 7,376 bytes only when selected |
+| Disk footprint (core) | 9,378 bytes of text (2 files: rule 3,564 B + skill 5,814 B) |
+| Recurring context cost | Rule 3,564 bytes in every session where it applies; skill body 5,814 bytes only when selected |
 | Automation / hooks / services | None installed or registered |
 | Platforms tested | Windows PowerShell 5.1 only (synthetic sandboxes; not real hosts). PowerShell 7, other shells and macOS/Linux NOT TESTED |
 | Uninstall | Pre-check every target first (rule file, `SKILL.md`, `AGENTS.md` block/prefix — including a case-sensitive check that the block body is still AAM's rule text — and the backup relation); verify and restore the backup only when byte-exact; then delete AAM's files/block only after hash checks, verify each removal, remove the skill folder only if empty; never delete recursively; stop on first failed read/write/delete/verification; backup is always kept for manual review (never auto-deleted); new session required |
